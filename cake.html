@@ -221,6 +221,42 @@ input {
         transform: translateY(-25px) rotate(15deg);
     }
 }
+
+/* Slow decorative rain for the cake scene */
+#cakeDecorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+#cakeScene, #complaint, #ending {
+    position: relative;
+    z-index: 1;
+}
+.cake-decoration {
+    position: absolute;
+    top: -50px;
+    color: #D8799A;
+    opacity: 0;
+    line-height: 1;
+    user-select: none;
+    text-shadow: 0 2px 8px #FFFFFF88;
+    animation: decorationFall linear forwards;
+}
+@keyframes decorationFall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% { opacity: var(--decoration-opacity, .55); }
+    85% { opacity: var(--decoration-opacity, .55); }
+    100% {
+        transform: translate3d(var(--drift, 35px), 112vh, 0) rotate(300deg);
+        opacity: 0;
+    }
+}
+
 </style>
 </head>
 
@@ -255,6 +291,8 @@ input {
 </section>
 
 <section class="page" id="cakePage">
+
+    <div id="cakeDecorations" aria-hidden="true"></div>
 
     <div id="cakeScene">
 
@@ -305,6 +343,7 @@ function checkPassword() {
         document.getElementById("loginPage").style.display = "none";
 
         document.getElementById("cakePage").style.display = "flex";
+        startDecorationRain();
 
     } else {
 
@@ -317,6 +356,41 @@ function checkPassword() {
 let cakeSize = 1;
 let bites = 0;
 let cakeFinished = false;
+
+function startDecorationRain() {
+    const container = document.getElementById("cakeDecorations");
+    const decorations = ["♡", "✦", "✧", "♥", "❀", "✿", "·"];
+    const colors = ["#D8799A", "#C85D82", "#F0A7B9", "#E6B66E", "#FFFFFF"];
+
+    // Scatter a few decorations immediately, then keep the gentle rain going.
+    for (let i = 0; i < 22; i++) {
+        setTimeout(createFallingDecoration, i * 170);
+    }
+
+    setInterval(createFallingDecoration, 520);
+
+    function createFallingDecoration() {
+        if (document.getElementById("cakePage").style.display === "none") return;
+
+        const item = document.createElement("span");
+        item.className = "cake-decoration";
+        item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+
+        const duration = 9 + Math.random() * 8;
+        const size = 13 + Math.random() * 22;
+
+        item.style.left = Math.random() * 100 + "%";
+        item.style.fontSize = size + "px";
+        item.style.color = colors[Math.floor(Math.random() * colors.length)];
+        item.style.animationDuration = duration + "s";
+        item.style.animationDelay = (Math.random() * 1.5) + "s";
+        item.style.setProperty("--drift", (Math.random() * 110 - 55) + "px");
+        item.style.setProperty("--decoration-opacity", (0.25 + Math.random() * 0.4).toFixed(2));
+
+        container.appendChild(item);
+        item.addEventListener("animationend", () => item.remove(), { once: true });
+    }
+}
 
 function eatCake() {
 
