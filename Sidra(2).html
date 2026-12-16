@@ -1405,6 +1405,11 @@ const pages = [
             "عقبال المليون سنة يا عمري",
             "بحبكككك ❤️"
         ]
+    },
+
+    {
+        title: "بعشقك يا قرة عيني 😘",
+        lines: []
     }
 
 ];
@@ -1444,15 +1449,22 @@ function render() {
 
         content = `
             <div class="reverse">
-                ${page.lines.map((line, i) => {
+                ${(index === 2 ? (() => {
+                    const words = page.lines.join(" ").trim().split(/\\s+/);
+                    const rows = [];
+                    let position = 0;
+                    let count = 11;
 
-                    let size;
-
-                    if (index === 2 || index === 3 || index === 4) {
-                        size = Math.max(9, 16 - (i * 0.8));
-                    } else {
-                        size = 13;
+                    while (position < words.length) {
+                        const take = Math.min(count, words.length - position);
+                        rows.push(words.slice(position, position + take).join(" "));
+                        position += take;
+                        count = Math.max(1, count - 1);
                     }
+
+                    return rows;
+                })() : page.lines).map((line) => {
+                    const size = index === 3 || index === 4 ? 13 : 13;
 
                     return `
                         <span style="
@@ -1462,7 +1474,6 @@ function render() {
                             ${line}
                         </span>
                     `;
-
                 }).join("")}
             </div>
         `;
