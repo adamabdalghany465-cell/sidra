@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -35,34 +34,6 @@ body {
     width: 100%;
     height: 100%;
     display: block;
-}
-
-/* Intro video shown after the password and before the cake scene */
-#introVideoPage {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: #000;
-    align-items: center;
-    justify-content: center;
-}
-#introVideo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000;
-}
-#videoHint {
-    position: absolute;
-    bottom: 22px;
-    left: 15px;
-    right: 15px;
-    color: #fff;
-    font: 14px Arial, sans-serif;
-    text-shadow: 0 2px 8px #000;
-    opacity: .8;
-    pointer-events: none;
 }
 
 .page {
@@ -313,14 +284,6 @@ input {
 
 <div id="nightSky" aria-hidden="true"><canvas id="skyCanvas"></canvas></div>
 
-<div id="introVideoPage">
-    <video id="introVideo" playsinline controls preload="auto">
-        <source src="intro.mp4" type="video/mp4">
-        متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-    <div id="videoHint">الفيديو هينتهي وبعده المفاجأة هتظهر ✨</div>
-</div>
-
 <div class="floating" style="top:10%;left:10%;font-size:40px;">♡</div>
 <div class="floating" style="top:75%;left:15%;font-size:35px;">♡</div>
 <div class="floating" style="top:15%;right:12%;font-size:45px;">♡</div>
@@ -484,33 +447,8 @@ function checkPassword() {
     if (accepted.includes(password)) {
 
         document.getElementById("loginPage").style.display = "none";
-
-        // Play the intro video first; the cake scene appears only when it ends.
-        const videoPage = document.getElementById("introVideoPage");
-        const video = document.getElementById("introVideo");
-        videoPage.style.display = "flex";
-        video.currentTime = 0;
-
-        const showCakeScene = () => {
-            video.pause();
-            videoPage.style.display = "none";
-            document.getElementById("cakePage").style.display = "flex";
-            startDecorationRain();
-        };
-
-        video.onended = showCakeScene;
-        video.onerror = () => {
-            // If the video file is missing or cannot be played, continue to the scene.
-            showCakeScene();
-        };
-
-        const playAttempt = video.play();
-        if (playAttempt && typeof playAttempt.catch === "function") {
-            playAttempt.catch(() => {
-                document.getElementById("videoHint").textContent =
-                    "اضغط تشغيل الفيديو، وبعد ما يخلص المشهد هيظهر ✨";
-            });
-        }
+        document.getElementById("cakePage").style.display = "flex";
+        startDecorationRain();
 
     } else {
 
