@@ -1144,6 +1144,139 @@ canvas{
 #page2{visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important}
 #page3{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important}
 #page4{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important}
+
+/* TEXT FLOWER + KISS INTRO */
+#page2 .text-flower,
+#page2 .kiss-intro{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+#page2 .text-flower{
+    width:min(76vw,430px);
+    aspect-ratio:1;
+    opacity:0;
+    animation:flowerReveal 1s ease forwards, flowerExit .8s ease 3.1s forwards;
+}
+#page2 .flower-word{
+    position:absolute;
+    left:50%;
+    top:50%;
+    color:#ff9acb;
+    font-family:Georgia,serif;
+    font-size:clamp(10px,2.3vw,15px);
+    font-weight:bold;
+    white-space:nowrap;
+    letter-spacing:1px;
+    text-shadow:0 0 7px #ff168c,0 0 16px #ff168c;
+    transform:translate(-50%,-50%);
+    animation:wordGlow 1.8s ease-in-out infinite alternate;
+}
+#page2 .flower-center{
+    position:absolute;
+    left:50%;
+    top:50%;
+    color:#fff0a8;
+    font-size:clamp(18px,4vw,27px);
+    text-shadow:0 0 12px #ffb5d8,0 0 25px #ff168c;
+    transform:translate(-50%,-50%);
+}
+#page2 .kiss-intro{
+    width:clamp(170px,42vw,245px);
+    height:clamp(170px,42vw,245px);
+    opacity:0;
+    filter:drop-shadow(0 0 18px #ff4b9b);
+    animation:kissPop .7s cubic-bezier(.2,.8,.2,1) 4s forwards,
+              kissFade .65s ease 6.15s forwards;
+}
+#page2 .kiss-ring-word{
+    position:absolute;
+    left:50%;
+    top:50%;
+    color:#ff9acb;
+    font:700 clamp(9px,2.3vw,13px) Georgia,serif;
+    letter-spacing:1px;
+    white-space:nowrap;
+    text-shadow:0 0 7px #ff168c,0 0 14px #ff168c;
+    transform-origin:center;
+}
+#page2 .kiss-eye{
+    position:absolute;
+    top:31%;
+    z-index:2;
+    width:48px;
+    height:25px;
+}
+#page2 .kiss-letter{
+    position:absolute;
+    color:#fff0a8;
+    font:bold clamp(17px,4.3vw,25px) Georgia,serif;
+    line-height:1;
+    text-shadow:0 0 9px #ff168c,0 0 17px #ff168c;
+}
+#page2 .kiss-eye.wink{left:24%}
+#page2 .kiss-eye.open{right:24%}
+#page2 .kiss-mouth{
+    position:absolute;
+    left:50%;
+    top:62%;
+    width:70px;
+    height:36px;
+    transform:translate(-50%,-50%);
+    z-index:3;
+}
+#page2 .lip-letter{
+    position:absolute;
+    color:#ff75b5;
+    font:bold clamp(13px,3.3vw,19px) Georgia,serif;
+    line-height:1;
+    text-shadow:0 0 7px #ff168c,0 0 13px #ff168c;
+}
+#page2 .kiss-heart{
+    position:absolute;
+    left:calc(50% + 43px);
+    top:calc(50% - 28px);
+    width:92px;
+    height:82px;
+    opacity:0;
+    animation:heartKissFly 1.35s ease-out 4.45s forwards;
+    filter:drop-shadow(0 0 10px #ff168c);
+}
+#page2 .kiss-heart-word{
+    position:absolute;
+    color:#ff7dbb;
+    font:bold 8px Georgia,serif;
+    letter-spacing:.5px;
+    white-space:nowrap;
+    text-shadow:0 0 7px #ff168c;
+}
+@keyframes flowerReveal{
+    from{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-18deg)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes flowerExit{
+    to{opacity:0;transform:translate(-50%,-50%) scale(.78) rotate(12deg)}
+}
+@keyframes wordGlow{
+    from{filter:brightness(.85)}
+    to{filter:brightness(1.35)}
+}
+@keyframes kissPop{
+    from{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-12deg)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes kissFade{
+    to{opacity:0;transform:translate(-50%,-50%) scale(.75)}
+}
+@keyframes heartKissFly{
+    0%{opacity:0;transform:translate(0,0) scale(.35)}
+    15%{opacity:1}
+    75%{opacity:1;transform:translate(85px,-65px) scale(1.15)}
+    100%{opacity:0;transform:translate(125px,-105px) scale(.7)}
+}
+
 </style>
 
 </head>
@@ -1161,6 +1294,128 @@ canvas{
 <script>
 
 
+
+
+
+function startTextFlowerAndKiss(){
+    const page = document.getElementById("page2");
+
+    // Five distinct petals, drawn from repeated words rather than an image.
+    const flower = document.createElement("div");
+    flower.className = "text-flower";
+    const count = 85;
+    for(let i=0;i<count;i++){
+        const a = (i/count) * Math.PI * 2;
+        // Five-lobed polar curve: five clear, evenly spaced petals.
+        const r = 0.59 + 0.41 * Math.cos(5*a);
+        const x = 50 + Math.cos(a) * r * 43;
+        const y = 50 + Math.sin(a) * r * 43;
+        const word = document.createElement("span");
+        word.className = "flower-word";
+        word.textContent = "I LOVE YOU";
+        word.style.left = x + "%";
+        word.style.top = y + "%";
+        word.style.transform = `translate(-50%,-50%) rotate(${a*180/Math.PI+90}deg)`;
+        flower.appendChild(word);
+    }
+    const center = document.createElement("span");
+    center.className = "flower-center";
+    center.textContent = "♥";
+    flower.appendChild(center);
+    page.appendChild(flower);
+
+    // A winking, kiss-blowing face built entirely from repeated words.
+    const kiss = document.createElement("div");
+    kiss.className = "kiss-intro";
+
+    // The words form the round outline of the face.
+    const ringCount = 34;
+    for(let i=0;i<ringCount;i++){
+        const angle = (i/ringCount) * Math.PI * 2;
+        const word = document.createElement("span");
+        word.className = "kiss-ring-word";
+        word.textContent = "I LOVE YOU";
+        const rx = 48 + Math.cos(angle) * 42;
+        const ry = 50 + Math.sin(angle) * 42;
+        word.style.left = rx + "%";
+        word.style.top = ry + "%";
+        word.style.transform = `translate(-50%,-50%) rotate(${angle*180/Math.PI+90}deg)`;
+        kiss.appendChild(word);
+    }
+
+    // Both eyes are drawn from separate tilted letters, never punctuation or emoji.
+    function addLetterCurve(parent, className, letters, points){
+        const group = document.createElement("span");
+        group.className = className;
+        letters.split("").forEach((letter, index) => {
+            const node = document.createElement("span");
+            node.className = className.includes("mouth") ? "lip-letter" : "kiss-letter";
+            node.textContent = letter;
+            node.style.left = points[index][0] + "px";
+            node.style.top = points[index][1] + "px";
+            node.style.transform = `rotate(${points[index][2]}deg)`;
+            group.appendChild(node);
+        });
+        parent.appendChild(group);
+    }
+
+    const wink = document.createElement("span");
+    wink.className = "kiss-eye wink";
+    kiss.appendChild(wink);
+    addLetterCurve(wink, "kiss-eye", "LOVE", [
+        [0,10,-28],[10,3,-14],[22,1,12],[33,8,28]
+    ]);
+
+    const openEye = document.createElement("span");
+    openEye.className = "kiss-eye open";
+    kiss.appendChild(openEye);
+    addLetterCurve(openEye, "kiss-eye", "LOVE", [
+        [0,8,-58],[11,0,-22],[23,0,22],[34,8,58]
+    ]);
+
+    // Separate letters curve inward and outward to suggest puckered lips.
+    const mouth = document.createElement("span");
+    mouth.className = "kiss-mouth";
+    kiss.appendChild(mouth);
+    const lipLetters = [
+        ["L",8,3,-28],["O",19,0,-12],["V",31,0,12],["E",43,3,28],
+        ["L",8,17,25],["O",19,20,10],["V",31,20,-10],["E",43,17,-25]
+    ];
+    lipLetters.forEach(([letter,x,y,angle]) => {
+        const node = document.createElement("span");
+        node.className = "lip-letter";
+        node.textContent = letter;
+        node.style.left = x + "px";
+        node.style.top = y + "px";
+        node.style.transform = `rotate(${angle}deg)`;
+        mouth.appendChild(node);
+    });
+    page.appendChild(kiss);
+
+    // Place LOVE along a true heart-shaped curve (not a circular/ball shape).
+    const flyingHeart = document.createElement("div");
+    flyingHeart.className = "kiss-heart";
+    const heartWords = 34;
+    for(let i=0;i<heartWords;i++){
+        const t = (Math.PI * 2 * i) / heartWords;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+        const word = document.createElement("span");
+        word.className = "kiss-heart-word";
+        word.textContent = "LOVE";
+        word.style.left = (50 + x*2.65) + "%";
+        word.style.top = (49 - y*2.65) + "%";
+        word.style.transform = "translate(-50%,-50%)";
+        flyingHeart.appendChild(word);
+    }
+    page.appendChild(flyingHeart);
+
+    setTimeout(() => {
+        flower.remove();
+        kiss.remove();
+        flyingHeart.remove();
+    }, 7000);
+}
 
 
 // SECOND PAGE: I LOVE YOU HEART ANIMATION
@@ -1336,7 +1591,8 @@ function startSecondPage(){
 }
 
 
-startSecondPage();
+startTextFlowerAndKiss();
+setTimeout(startSecondPage, 7000);
 
 </script>
 </body>

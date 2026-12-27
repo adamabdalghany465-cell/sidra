@@ -95,6 +95,55 @@ body{
     to{opacity:1}
 }
 
+
+/* Deep black night sky with glowing, twinkling stars and shooting stars */
+#page3::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(1.5px 1.5px at 8% 17%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 19% 63%, #dfe5ff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 31% 29%, #fff4d6 98%, transparent),
+        radial-gradient(2px 2px at 44% 76%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 57% 13%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 69% 52%, #dfe5ff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 82% 23%, #fff4d6 98%, transparent),
+        radial-gradient(2px 2px at 93% 72%, #fff 98%, transparent);
+    background-size: 310px 260px;
+    animation: nightTwinkle 3.2s ease-in-out infinite alternate;
+}
+#page3::after {
+    content:"";
+    position:absolute;
+    top:12%;
+    left:-25%;
+    width:150px;
+    height:2px;
+    z-index:0;
+    pointer-events:none;
+    opacity:0;
+    background:linear-gradient(90deg, transparent, #cbd7ff, #fff);
+    box-shadow:0 0 10px 2px #aabaff, 0 0 24px 4px #829aff88;
+    transform:rotate(-28deg);
+    animation: shootingStar 6.5s linear infinite;
+}
+@keyframes nightTwinkle {
+    from { opacity:.42; filter:drop-shadow(0 0 2px #aabaff); }
+    to { opacity:1; filter:drop-shadow(0 0 7px #dce2ff); }
+}
+@keyframes shootingStar {
+    0%,72% { opacity:0; transform:translate3d(0,0,0) rotate(-28deg); }
+    74% { opacity:1; }
+    88% { opacity:.9; transform:translate3d(125vw,58vh,0) rotate(-28deg); }
+    89%,100% { opacity:0; transform:translate3d(125vw,58vh,0) rotate(-28deg); }
+}
+#page3 .stage { z-index:1; }
+#page3 .status { color:#f2d9ff; text-shadow:0 0 10px #a98aff; }
+.page-five-title { margin-top:22px; }
+
 /* MOON */
 
 .moon{
@@ -313,9 +362,8 @@ canvas{
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(ellipse at 15% 20%, #ffe0e9 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 80%, #f8d6df 0%, transparent 45%),
-        linear-gradient(135deg,#fff3ed,#fbe3e9,#fff0e9);
+        radial-gradient(ellipse at 50% 115%, #111936 0%, #070b1b 38%, #02030b 78%),
+        #02030b;
     font-family: Tahoma, Arial, sans-serif;
 }
 
@@ -1482,7 +1530,7 @@ function render() {
 
     pageContent.innerHTML = `
         <div class="orn">❀ ✧ ❀</div>
-        <div class="gold">${page.title}</div>
+        <div class="gold ${index === 4 ? "page-five-title" : ""}">${page.title}</div>
         ${content}
         <div class="orn">♡</div>
     `;
